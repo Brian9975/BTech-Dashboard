@@ -89,18 +89,20 @@ if (!navigator.onLine) {
         </Link>
         <div>
           <Link
-            className="flex dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
+            className="flex relative dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
             to="/mydash"
           >
             <LayoutDashboard size={18} />
             <span>My Dashboard</span>
+            <div className="h-6 w-6 bg-red-600 rounded-full absolute -translate-y-1/2  top-1 flex justify-center items-center font-bold  text-sm -right-1"><p >44</p></div>
           </Link>
           <Link
-            className="flex dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
+            className="flex relative dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
             to="/today"
           >
             <Sun size={18} />
             <span>Today</span>
+            <div className="h-6 w-6 bg-red-600 rounded-full absolute -translate-y-1/2  top-1 -right-1 flex justify-center items-center text-sm font-bold"><p>55</p></div>
           </Link>
           <Link
             className="flex dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
