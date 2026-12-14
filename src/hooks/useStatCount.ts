@@ -1,11 +1,13 @@
 import { useAuth } from "../context/AuthContext";
 import { useLead } from "../context/LeadContext";
 import { useTask } from "../context/TaskContext";
+import useTaskDeadlineInfo from "./useTaskDeadlineInfo";
 
 export default function useStatCount() {
   const { leads, flaggedLeads } = useLead();
   const { tasks } = useTask();
   const { user } = useAuth();
+  const {taskDeadlineInfo} = useTaskDeadlineInfo()
   const activeLeads = leads.filter(
     (l) => l.userId === user!.uid && !l.isDeleted,
   );
@@ -16,6 +18,13 @@ export default function useStatCount() {
  const activeFlaggedLeads = flaggedLeads.filter(
     (l) => l.lead.userId === user!.uid && !l.lead.isDeleted,
   );
+  const flaggedTasks = activeTasks
+    .map((t) => ({
+      task: t,
+      message: taskDeadlineInfo(t),
+    }))
+    .filter((t) => t.message !== null);
+
   const newCount = activeLeads.filter((l) => l.stage === "New").length;
   const contactedCount = activeLeads.filter(
     (l) => l.stage === "Contacted",
@@ -77,10 +86,12 @@ export default function useStatCount() {
   const totalLeadsCount = activeLeads.length;
   const totalTasksCount = activeTasks.length;
   const todayCount = activeFlaggedLeads.length;
+  const taskDeadlineCount = flaggedTasks.length
   const totalEarningsCount = activeLeads.reduce((total, lead) => {
     return lead.earningsFromLead + total;
   }, 0);
   return {
+    taskDeadlineCount,
     totalEarningsCount,
     todayCount,
     totalTasksCount,
@@ -107,5 +118,6 @@ export default function useStatCount() {
     negotiatingCount,
     repliedCount,
     previewCount,
+    flaggedTasks,
   };
 }

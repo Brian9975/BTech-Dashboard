@@ -27,8 +27,6 @@ import useStatCount from "../hooks/useStatCount";
 import useDeleteTask from "../hooks/useDeleteTask";
 import useCompleteTask from "../hooks/useCompleteTask";
 import AddTaskForm from "../components/AddTaskForm";
-import useTaskDeadlineInfo from "../hooks/useTaskDeadlineInfo";
-
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import type { LeadsInterface } from "../types/LeadsInterface";
@@ -88,12 +86,14 @@ export default function MyDash() {
     todayCount,
     totalTasksCount,
     totalLeadsCount,
+    taskDeadlineCount,
+    flaggedTasks
   } = useStatCount();
   const {deleteToastDisplay, deleteToastMessage ,deleteTask, taskToDelete, setTaskToDelete, showDelToast } =
     useDeleteTask();
   const [completeDisplay, completeToastMessage, completeTask] =
     useCompleteTask() as [boolean, string, (id: string) => Promise<void>];
-  const { taskDeadlineInfo } = useTaskDeadlineInfo();
+  
   const { user } = useAuth();
   const { syncLoading } = useTheme();
   const activeLeads = leads.filter(
@@ -112,13 +112,7 @@ export default function MyDash() {
   );
   const taskToUpdateObject = activeTasks.find((t) => t.id === taskToUpdate);
 
-  const flaggedTasks = activeTasks
-    .map((t) => ({
-      task: t,
-      message: taskDeadlineInfo(t),
-    }))
-    .filter((t) => t.message !== null);
-
+ 
   useEffect(() => {
     if (taskToUpdateObject) {
       setTaskEdit(taskToUpdateObject.task);
@@ -181,7 +175,7 @@ export default function MyDash() {
               {syncLoading && activeTasks.length === 0 ? (
                 <div className="h-6 w-6 rounded-full border-4 border-t-transparent animate-spin"></div>
               ) : (
-                flaggedTasks.length
+                taskDeadlineCount
               )}
             </span>
           </div>

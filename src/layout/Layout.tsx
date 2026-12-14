@@ -20,11 +20,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const {theme, setTheme, setSyncLoading} = useTheme()
   const {authLoading, user, logOut} = useAuth()
   const {handleAllSync} = useSyncData()
-  const {todayCount} = useStatCount()
+  const {todayCount, taskDeadlineCount} = useStatCount()
   
   
   const navigate = useNavigate()
 
+  const leadsFlagPlusTaskDeadline = todayCount + taskDeadlineCount
   useEffect(() => {
     if (!user && authLoading) {
       navigate("/login")
@@ -96,7 +97,7 @@ if (!navigator.onLine) {
           >
             <LayoutDashboard size={18} />
             <span>My Dashboard</span>
-            <div className="h-6 w-6 bg-red-600 rounded-full absolute -translate-y-1/2  top-1 flex justify-center items-center font-bold  text-sm -right-1"><p >48</p></div>
+           { leadsFlagPlusTaskDeadline !== 0 && <div className="h-6 w-6 animate-pulse bg-red-600 rounded-full absolute -translate-y-1/2  top-1 flex justify-center items-center font-bold  text-sm -right-1"><p >{leadsFlagPlusTaskDeadline}</p></div>}
           </Link>
           <Link
             className="flex relative dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
@@ -104,7 +105,7 @@ if (!navigator.onLine) {
           >
             <Sun size={18} />
             <span>Today</span>
-            {todayCount !== 0 && <div className="h-6 w-6 bg-red-600 rounded-full absolute -translate-y-1/2  top-1 -right-1 flex justify-center items-center text-sm font-bold"><p>{todayCount}</p></div>}
+            {todayCount !== 0 && <div className="h-6 w-6 bg-red-600 rounded-full animate-pulse absolute -translate-y-1/2  top-1 -right-1 flex justify-center items-center text-sm font-bold"><p>{todayCount}</p></div>}
           </Link>
           <Link
             className="flex dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
