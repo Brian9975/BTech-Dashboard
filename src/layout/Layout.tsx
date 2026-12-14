@@ -13,13 +13,15 @@ import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import  { useAuth } from "../context/AuthContext";
 import useSyncData from "../hooks/useSyncData";
+import useStatCount from "../hooks/useStatCount";
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isOpenMobile, setIsOpenMobile] = useState(false);
   const {theme, setTheme, setSyncLoading} = useTheme()
   const {authLoading, user, logOut} = useAuth()
   const {handleAllSync} = useSyncData()
-
+  const {todayCount} = useStatCount()
+  
   
   const navigate = useNavigate()
 
@@ -94,7 +96,7 @@ if (!navigator.onLine) {
           >
             <LayoutDashboard size={18} />
             <span>My Dashboard</span>
-            <div className="h-6 w-6 bg-red-600 rounded-full absolute -translate-y-1/2  top-1 flex justify-center items-center font-bold  text-sm -right-1"><p >44</p></div>
+            <div className="h-6 w-6 bg-red-600 rounded-full absolute -translate-y-1/2  top-1 flex justify-center items-center font-bold  text-sm -right-1"><p >48</p></div>
           </Link>
           <Link
             className="flex relative dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
@@ -102,7 +104,7 @@ if (!navigator.onLine) {
           >
             <Sun size={18} />
             <span>Today</span>
-            <div className="h-6 w-6 bg-red-600 rounded-full absolute -translate-y-1/2  top-1 -right-1 flex justify-center items-center text-sm font-bold"><p>55</p></div>
+            {todayCount !== 0 && <div className="h-6 w-6 bg-red-600 rounded-full absolute -translate-y-1/2  top-1 -right-1 flex justify-center items-center text-sm font-bold"><p>{todayCount}</p></div>}
           </Link>
           <Link
             className="flex dark:bg-slate-950 bg-slate-100 m-5 px-3 py-2 shadow-md shadow-slate-800 rounded-lg gap-2 text-lg items-center"
